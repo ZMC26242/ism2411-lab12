@@ -17,7 +17,7 @@ with open("data/sales.csv", "r") as file:
 
     for row in reader:
         print(row)
-        # Exercise 3 - Skip the header
+# Exercise 3 - Skip the header
 
 with open("data/sales.csv", "r") as file:
     reader = csv.reader(file)
@@ -27,3 +27,70 @@ with open("data/sales.csv", "r") as file:
 
     for row in reader:
         print(row)
+# Exercise 4 - Compute totals
+
+total_revenue = 0
+
+with open("data/sales.csv", "r") as file:
+    reader = csv.reader(file)
+    next(reader)
+
+    for row in reader:
+        product = row[0]
+        price = float(row[1])
+        quantity = int(row[2])
+
+        total = price * quantity
+        total_revenue += total
+
+        print(f"{product}: {quantity} units × ${price:.2f} = ${total:.2f}")
+
+print(f"Total revenue: ${total_revenue:.2f}")
+# Exercise 5 - Filter and write
+
+original_count = 0
+written_count = 0
+
+with open("data/sales.csv", "r") as file:
+    reader = csv.reader(file)
+    next(reader)
+
+    with open("data/cleaned.csv", "w", newline="") as output:
+        writer = csv.writer(output)
+        writer.writerow(["Product", "Price", "Qty", "Total"])
+
+        for row in reader:
+            original_count += 1
+
+            product = row[0]
+            price = float(row[1])
+            quantity = int(row[2])
+            total = price * quantity
+
+            if total > 100:
+                writer.writerow([product, f"{price:.2f}", quantity, f"{total:.2f}"])
+                written_count += 1
+
+print(f"Rows written: {written_count} out of {original_count}")
+# Exercise 6 - csv.DictReader
+
+dict_total_revenue = 0
+
+with open("data/sales.csv", "r") as file:
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        product = row["product"]
+        price = float(row["price"])
+        quantity = int(row["quantity"])
+
+        total = price * quantity
+        dict_total_revenue += total
+
+        print(f"{product}: {quantity} units × ${price:.2f} = ${total:.2f}")
+
+print(f"DictReader total revenue: ${dict_total_revenue:.2f}")
+print(f"Totals match: {round(total_revenue, 2) == round(dict_total_revenue, 2)}")
+
+# I would use csv.reader for simple files where column positions are known.
+# I would use csv.DictReader for named columns because it improves readability.
