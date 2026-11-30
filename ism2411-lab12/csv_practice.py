@@ -94,3 +94,22 @@ print(f"Totals match: {round(total_revenue, 2) == round(dict_total_revenue, 2)}"
 
 # I would use csv.reader for simple files where column positions are known.
 # I would use csv.DictReader for named columns because it improves readability.
+# Exercise 7 - Sales summary by product
+
+summary = {}
+
+with open("data/sales.csv", "r") as file:
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        product = row["product"]
+        price = float(row["price"])
+        quantity = int(row["quantity"])
+
+        total = price * quantity
+        summary[product] = summary.get(product, 0) + total
+
+print("Sales summary by product:")
+
+for product in sorted(summary):
+    print(f"{product}: ${summary[product]:.2f}")
