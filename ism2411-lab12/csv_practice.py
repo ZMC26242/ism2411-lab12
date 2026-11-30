@@ -1,4 +1,17 @@
 # ISM2411 Lab 12 - Read a Sales CSV, Write a Cleaned Report
+# Reflection Questions
+#
+# 1. Both Python and Excel can be used to extract, transform, and
+# organize data. Python is more useful for automating repetitive
+# tasks and processing large datasets without manual intervention.
+# Excel, however, makes it easier to visually inspect data, make
+# quick adjustments, and create charts without writing code.
+#
+# 2. A business could use an append-mode log file to record its
+# daily sales revenue and track when sales reports were generated.
+# Append mode is useful because it preserves previous records
+# while adding new entries, allowing the business to maintain
+# a historical record without overwriting existing information.
 import csv
 
 # Exercise 1 - Verify CSV file
