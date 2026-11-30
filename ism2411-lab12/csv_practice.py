@@ -113,3 +113,13 @@ print("Sales summary by product:")
 
 for product in sorted(summary):
     print(f"{product}: ${summary[product]:.2f}")
+# Exercise 8 - Append mode log
+
+from datetime import datetime
+
+timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+with open("data/run_log.txt", "a") as log:
+    log.write(f"{timestamp} - Total revenue: ${total_revenue:.2f}\n")
+
+print("Revenue recorded in run_log.txt")
